@@ -1,0 +1,88 @@
+{# layout.html — egg-sphinx-theme override of the basic theme. #}
+{%- extends "basic/layout.html" %}
+
+{%- block extrahead %}
+  {{ super() }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Italiana&family=Cinzel:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('egg-mode'); } catch (e) {}
+      var mode = saved || ({{ theme_default_mode | tojson }});
+      document.documentElement.setAttribute('data-mode', mode);
+      document.documentElement.setAttribute('data-direction', {{ theme_direction | tojson }});
+      document.documentElement.setAttribute('data-accent', {{ theme_accent | tojson }});
+      document.documentElement.setAttribute('data-density', {{ theme_density | tojson }});
+      document.documentElement.setAttribute('data-fonts', {{ theme_font_pairing | tojson }});
+      document.documentElement.style.setProperty('--u-glow', {{ theme_glow | tojson }});
+    })();
+  </script>
+{%- endblock %}
+
+{%- block header %}
+<header class="egg-topbar">
+  <div class="egg-brand">{{ project }}<span class="egg-dot">.</span></div>
+  <span class="egg-mono">v{{ release }}</span>
+  <span class="egg-sep">/</span>
+  <span class="egg-mono">docs</span>
+  <div class="egg-search">
+    <form action="{{ pathto('search') }}" method="get" role="search">
+      <input type="search" name="q" placeholder="Search the manual…" aria-label="Search">
+      <kbd>⌘K</kbd>
+    </form>
+  </div>
+  <div class="egg-build">
+    <button id="egg-mode-toggle" class="egg-mode-toggle" type="button"
+            title="Toggle dark / light">◐</button>
+    <span class="egg-mono">build</span>
+    <b class="egg-mono">{{ today | default('') or '2026.05' }}</b>
+  </div>
+</header>
+{%- endblock %}
+
+{%- block content %}
+<div class="egg-shell" data-show-regmarks="{{ theme_show_regmarks | lower }}">
+  {%- if theme_show_regmarks == 'true' %}
+  <aside class="egg-regmarks left" aria-hidden="true">
+    <span class="corner tl"></span>
+    <span class="tick">REC</span>
+    <span class="tick">◇</span>
+    <span class="tick">/STG</span>
+    <span class="tick">◇</span>
+    <span class="corner bl"></span>
+  </aside>
+  <aside class="egg-regmarks right" aria-hidden="true">
+    <span class="corner tr"></span>
+    <span class="tick">LA-2019</span>
+    <span class="tick">◇</span>
+    <span class="tick">/MOD</span>
+    <span class="corner br"></span>
+  </aside>
+  {%- endif %}
+
+  <nav class="egg-sidebar">
+    {{ toctree(maxdepth=2, collapse=False, includehidden=True) }}
+  </nav>
+
+  <main class="egg-main" role="main">
+    {%- block document %}
+      {%- if pagename != 'index' %}
+        <div class="egg-eyebrow">
+          <span class="egg-mono">{{ pagename }}</span>
+        </div>
+      {%- endif %}
+      {{ body }}
+    {%- endblock %}
+  </main>
+</div>
+{%- endblock %}
+
+{%- block footer %}
+<footer class="egg-foot egg-mono">
+  <span>{{ project }} · {{ copyright }}</span>
+  <span>powered by sphinx · theme: egg / {{ theme_direction }}</span>
+</footer>
+<script src="{{ pathto('_static/egg.js', 1) }}"></script>
+{%- endblock %}
