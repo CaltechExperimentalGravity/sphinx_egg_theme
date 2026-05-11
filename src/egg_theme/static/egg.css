@@ -1,6 +1,13 @@
 /* egg.css — Blade Runner-flavored Sphinx theme.
-   Three directions selected via [data-direction] on <html>:
-   tyrell · offworld · spinner. Light mode via [data-mode="light"]. */
+
+   Options come in via attributes on <html>, set by layout.html from theme.conf:
+     data-direction = tyrell | offworld | spinner
+     data-mode      = dark | light
+     data-accent    = default | amber | steel | magenta | burple | chocolate
+     data-density   = compact | regular | comfy
+     data-fonts     = house | cinzel | cormorant | italiana | dmserif | newsreader
+     --u-glow       = numeric (0–2)
+*/
 
 :root {
   --u-glow: 1;
@@ -9,77 +16,94 @@
 [data-density="compact"] { --u-density: 0.92; }
 [data-density="comfy"]   { --u-density: 1.06; }
 
-/* ─── TYRELL (default) ─── */
+/* ─── TYRELL ─── 1982 amber CRT, golden-hour-through-smoke */
 [data-direction="tyrell"] {
-  --bg:#0b0805; --bg-deep:#060403; --bg-card:#110c07;
-  --fg:#e8d9b8; --fg-dim:#9a8c70; --fg-faint:#5b5141;
-  --rule:#2a2018; --rule-strong:#4a3a26;
-  --accent: oklch(0.80 0.16 72);
-  --accent-deep: oklch(0.62 0.18 56);
-  --code-bg:#0d0a06; --code-border:#2a2018;
+  --bg:#16100a; --bg-deep:#0c0805; --bg-card:#1d150c;
+  --fg:#f4e4c0; --fg-dim:#b09775; --fg-faint:#6b5e48;
+  --rule:#3a2c1c; --rule-strong:#5a4628;
+  --accent: oklch(0.84 0.18 72);
+  --accent-deep: oklch(0.78 0.16 56);
+  --code-bg:#14100a; --code-border:#3a2c1c;
   --display:'Cormorant Garamond', serif;
   --body:'IBM Plex Sans', system-ui, sans-serif;
   --mono:'IBM Plex Mono', monospace;
 }
 [data-direction="tyrell"][data-mode="light"] {
-  --bg:#f5ecd8; --bg-deep:#ebe0c7; --bg-card:#fbf3e0;
-  --fg:#2a1f10; --fg-dim:#5a4628; --fg-faint:#a08960;
-  --rule:#d4c69e; --rule-strong:#a08960;
-  --accent: oklch(0.55 0.16 56); --accent-deep: oklch(0.40 0.16 50);
-  --code-bg:#ece1c4; --code-border:#d4c69e;
+  /* clean-room beige + safety amber */
+  --bg:#ece5d3; --bg-deep:#ddd4be; --bg-card:#f5efde;
+  --fg:#1c150a; --fg-dim:#5a4a30; --fg-faint:#8a7a5e;
+  --rule:#c2b48a; --rule-strong:#7a6a48;
+  --accent: oklch(0.55 0.18 56); --accent-deep: oklch(0.40 0.16 50);
+  --code-bg:#e2d8be; --code-border:#c2b48a;
 }
 
-/* ─── OFF-WORLD ─── */
+/* ─── OFF-WORLD ─── twilight blue / amber rules */
 [data-direction="offworld"] {
-  --bg:#0a0e14; --bg-deep:#05080d; --bg-card:#0f141c;
-  --fg:#cbd2dc; --fg-dim:#7d8896; --fg-faint:#4d5663;
-  --rule:#1c2230; --rule-strong:#2e3949;
-  --accent: oklch(0.78 0.15 70);
-  --accent-deep: oklch(0.62 0.10 230);
-  --code-bg:#080b10; --code-border:#1c2230;
+  --bg:#101620; --bg-deep:#080c12; --bg-card:#161e2a;
+  --fg:#dde4ee; --fg-dim:#8d99a8; --fg-faint:#5d6675;
+  --rule:#242d3e; --rule-strong:#3a4658;
+  --accent: oklch(0.84 0.16 70);
+  --accent-deep: oklch(0.74 0.14 220);
+  --code-bg:#0c1018; --code-border:#242d3e;
   --display:'Italiana', serif;
   --body:'Manrope', system-ui, sans-serif;
   --mono:'JetBrains Mono', monospace;
 }
 [data-direction="offworld"][data-mode="light"] {
-  --bg:#e8e6e1; --bg-deep:#d8d6d0; --bg-card:#f3f1ec;
-  --fg:#1a1d22; --fg-dim:#4a5260; --fg-faint:#8a93a0;
-  --rule:#c5c2b9; --rule-strong:#8a8780;
-  --accent: oklch(0.50 0.16 50); --accent-deep: oklch(0.42 0.10 230);
-  --code-bg:#ddd9d0; --code-border:#c5c2b9;
+  /* blueprint paper + photovoltaic blue */
+  --bg:#dde4ec; --bg-deep:#c8d2de; --bg-card:#ecf1f7;
+  --fg:#0e1a2a; --fg-dim:#3a4a62; --fg-faint:#6a7890;
+  --rule:#a8b6c8; --rule-strong:#4a5c78;
+  --accent: oklch(0.50 0.18 240); --accent-deep: oklch(0.50 0.16 50);
+  --code-bg:#d4ddea; --code-border:#a8b6c8;
 }
 
-/* ─── VOIGHT-KAMPFF ─── */
+/* ─── SPINNER ─── phosphor cyan over warm violet */
 [data-direction="spinner"] {
-  --bg:#0d0810; --bg-deep:#06030a; --bg-card:#150e1a;
-  --fg:#e8d3d0; --fg-dim:#957880; --fg-faint:#564048;
-  --rule:#2a1c2e; --rule-strong:#4a3050;
-  --accent: oklch(0.68 0.24 350);
-  --accent-deep: oklch(0.78 0.16 72);
-  --code-bg:#0d0810; --code-border:#2a1c2e;
+  --bg:#10091a; --bg-deep:#08040f; --bg-card:#1a1228;
+  --fg:#ecd9ee; --fg-dim:#a08abb; --fg-faint:#5a4a72;
+  --rule:#2e2342; --rule-strong:#4a3a66;
+  --accent: oklch(0.86 0.18 195);
+  --accent-deep: oklch(0.74 0.22 320);
+  --code-bg:#10091a; --code-border:#2e2342;
   --display:'DM Serif Display', serif;
   --body:'Manrope', system-ui, sans-serif;
   --mono:'IBM Plex Mono', monospace;
 }
 [data-direction="spinner"][data-mode="light"] {
-  --bg:#f0e6e8; --bg-deep:#e3d7da; --bg-card:#f7eef0;
-  --fg:#1f1418; --fg-dim:#5a3e48; --fg-faint:#98798a;
-  --rule:#d8c0c8; --rule-strong:#98798a;
-  --accent: oklch(0.50 0.20 350); --accent-deep: oklch(0.50 0.14 56);
-  --code-bg:#e3d7da; --code-border:#d8c0c8;
+  /* polished concrete + electric teal */
+  --bg:#e2e0db; --bg-deep:#cfccc4; --bg-card:#efede8;
+  --fg:#16121a; --fg-dim:#4a3e58; --fg-faint:#7a6e88;
+  --rule:#b6b1a8; --rule-strong:#5a4e6c;
+  --accent: oklch(0.50 0.16 200); --accent-deep: oklch(0.50 0.18 320);
+  --code-bg:#d6d2cb; --code-border:#b6b1a8;
 }
 
-/* ─── accent overrides ─── */
-[data-accent="amber"]     { --accent: oklch(0.80 0.16 72) !important; }
+/* ─── accent overrides ─── apply on top of any direction */
+[data-accent="amber"]     { --accent: oklch(0.84 0.18 72)  !important; }
 [data-accent="steel"]     { --accent: oklch(0.70 0.10 235) !important; }
 [data-accent="magenta"]   { --accent: oklch(0.68 0.24 350) !important; }
 [data-accent="burple"]    { --accent: oklch(0.62 0.22 295) !important; }
 [data-accent="chocolate"] { --accent: oklch(0.55 0.10 50)  !important; }
+/* in light mode, pull any accent toward the foreground to keep contrast */
+[data-mode="light"][data-accent="amber"]     { --accent: oklch(0.50 0.16 56)  !important; }
+[data-mode="light"][data-accent="steel"]     { --accent: oklch(0.45 0.14 235) !important; }
+[data-mode="light"][data-accent="magenta"]   { --accent: oklch(0.45 0.20 350) !important; }
+[data-mode="light"][data-accent="burple"]    { --accent: oklch(0.42 0.18 295) !important; }
+[data-mode="light"][data-accent="chocolate"] { --accent: oklch(0.42 0.10 50)  !important; }
+
+/* ─── font pairings ─── override the direction's defaults */
+[data-fonts="cinzel"]     { --display:'Cinzel', serif;            --body:'IBM Plex Sans', system-ui, sans-serif; --mono:'IBM Plex Mono', monospace; }
+[data-fonts="cormorant"]  { --display:'Cormorant Garamond', serif; --body:'IBM Plex Sans', system-ui, sans-serif; --mono:'IBM Plex Mono', monospace; }
+[data-fonts="italiana"]   { --display:'Italiana', serif;          --body:'Manrope', system-ui, sans-serif;       --mono:'JetBrains Mono', monospace; }
+[data-fonts="dmserif"]    { --display:'DM Serif Display', serif;  --body:'Manrope', system-ui, sans-serif;       --mono:'IBM Plex Mono', monospace; }
+[data-fonts="newsreader"] { --display:'Newsreader', serif;        --body:'IBM Plex Sans', system-ui, sans-serif; --mono:'JetBrains Mono', monospace; }
+/* data-fonts="house" leaves the direction's choice in place */
 
 /* ─── derived tokens ─── */
 [data-direction] {
   --shadow-glow: 0 0 calc(28px * var(--u-glow)) color-mix(in oklch, var(--accent) 35%, transparent);
-  --text-glow: 0 0 calc(8px * var(--u-glow)) color-mix(in oklch, var(--accent) 50%, transparent);
+  --text-glow:   0 0 calc(8px  * var(--u-glow)) color-mix(in oklch, var(--accent) 50%, transparent);
 }
 [data-mode="light"] { --shadow-glow: 0 0 0 1px var(--rule); --text-glow: none; }
 
@@ -91,7 +115,9 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted color-mix(in oklch, var(--accent) 60%, transparent); }
+a { color: var(--accent); text-decoration:none;
+  border-bottom: 1px dotted color-mix(in oklch, var(--accent) 60%, transparent);
+}
 a:hover { border-bottom-style: solid; }
 ::selection { background: color-mix(in oklch, var(--accent) 35%, transparent); color: var(--fg); }
 
@@ -104,8 +130,7 @@ a:hover { border-bottom-style: solid; }
   font-size: 10.5px; letter-spacing:.12em; text-transform:uppercase;
   color: var(--fg-dim);
 }
-.egg-brand {
-  font-family: var(--display); font-style:italic;
+.egg-brand { font-family: var(--display); font-style:italic;
   font-size: 22px; line-height:1; color: var(--fg);
   text-transform:none; letter-spacing:0;
 }
@@ -113,8 +138,7 @@ a:hover { border-bottom-style: solid; }
 .egg-sep { opacity:.5; }
 .egg-search { flex:1; max-width:280px; }
 .egg-search form { display:flex; align-items:center;
-  background: var(--bg-card); border:1px solid var(--rule);
-  padding: 4px 10px;
+  background: var(--bg-card); border:1px solid var(--rule); padding: 4px 10px;
 }
 .egg-search input { flex:1; background:transparent; border:0; outline:0;
   color: var(--fg-dim); font:inherit; padding:2px 0;
@@ -125,20 +149,16 @@ a:hover { border-bottom-style: solid; }
 .egg-mode-toggle {
   width:24px; height:24px; padding:0; border:1px solid var(--rule);
   background:transparent; color: var(--fg-dim); cursor:pointer;
-  font-size: 14px; line-height:1;
+  font-size:14px; line-height:1;
 }
 .egg-mode-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
-/* ─── shell ─── */
+/* ─── shell + regmarks ─── */
 .egg-shell {
   position:relative;
-  display:grid; grid-template-columns: 240px 1fr;
-  gap:0;
-  padding: 0 28px;
-  min-height: calc(100vh - 110px);
+  display:grid; grid-template-columns: 240px 1fr; gap:0;
+  padding: 0 28px; min-height: calc(100vh - 110px);
 }
-
-/* ─── regmarks ─── */
 .egg-regmarks {
   position:absolute; top:0; bottom:0; width:28px;
   display:flex; flex-direction:column; justify-content:space-between;
@@ -149,9 +169,7 @@ a:hover { border-bottom-style: solid; }
 .egg-regmarks.left  { left:0;  align-items:flex-start; padding-left:8px; }
 .egg-regmarks.right { right:0; align-items:flex-end;   padding-right:8px; }
 .egg-regmarks .tick { display:flex; align-items:center; gap:6px; }
-.egg-regmarks .tick::before {
-  content:''; width:8px; height:1px; background: var(--rule-strong);
-}
+.egg-regmarks .tick::before { content:''; width:8px; height:1px; background: var(--rule-strong); }
 .egg-regmarks.right .tick { flex-direction:row-reverse; }
 .egg-regmarks .corner { width:14px; height:14px; border-color: var(--rule-strong); border-style:solid; }
 .egg-regmarks.left  .corner.tl { border-width:1px 0 0 1px; }
@@ -160,20 +178,21 @@ a:hover { border-bottom-style: solid; }
 .egg-regmarks.right .corner.br { border-width:0 1px 1px 0; }
 
 /* ─── sidebar ─── */
-.egg-sidebar {
-  padding: 22px 18px 22px 0;
-  border-right: 1px solid var(--rule);
+.egg-sidebar { padding: 22px 18px 22px 0; border-right: 1px solid var(--rule);
   font-size: calc(13.5px * var(--u-density));
 }
 .egg-sidebar ul { list-style:none; padding:0; margin:0; }
 .egg-sidebar li { padding:0; }
 .egg-sidebar a { display:block; padding:3px 0 3px 12px;
   color: var(--fg-dim); border-left:1px solid transparent; border-bottom:0;
+  transition: color .15s, border-color .15s, background .15s;
 }
-.egg-sidebar a:hover { color: var(--fg); }
+.egg-sidebar a:hover { color: var(--fg);
+  background: color-mix(in oklch, var(--accent) 5%, transparent);
+  border-left-color: color-mix(in oklch, var(--accent) 50%, transparent);
+}
 .egg-sidebar a.current, .egg-sidebar li.current > a {
-  color: var(--accent); border-left-color: var(--accent);
-  text-shadow: var(--text-glow);
+  color: var(--accent); border-left-color: var(--accent); text-shadow: var(--text-glow);
 }
 .egg-sidebar .caption {
   font-family: var(--mono); font-size:9.5px; letter-spacing:.14em;
@@ -183,88 +202,81 @@ a:hover { border-bottom-style: solid; }
 /* ─── main ─── */
 .egg-main { padding: 24px 28px; min-width:0; }
 .egg-main h1, .egg-main h2, .egg-main h3, .egg-main h4 {
-  font-family: var(--display); font-weight:500;
-  color: var(--fg); line-height:1.1; margin: 0 0 .4em;
-  letter-spacing: 0.02em;
+  font-family: var(--display); font-weight:500; color: var(--fg);
+  line-height:1.1; margin: 0 0 .4em; letter-spacing: 0.02em;
 }
-.egg-main h1 {
-  font-size: calc(46px * var(--u-density)); font-weight:400;
+.egg-main h1 { font-size: calc(46px * var(--u-density)); font-weight:400;
   text-shadow: 0 0 calc(18px * var(--u-glow)) color-mix(in oklch, var(--accent) 28%, transparent);
 }
 [data-mode="light"] .egg-main h1 { text-shadow:none; }
-.egg-main h2 {
-  font-size: calc(26px * var(--u-density));
-  margin: 30px 0 12px; padding-bottom:6px;
-  border-bottom: 1px solid var(--rule);
+.egg-main h2 { font-size: calc(26px * var(--u-density));
+  margin: 30px 0 12px; padding-bottom:6px; border-bottom: 1px solid var(--rule);
 }
-.egg-main h3 {
-  font-size: calc(18px * var(--u-density));
+.egg-main h3 { font-size: calc(18px * var(--u-density));
   margin: 22px 0 10px; font-style:italic; color: var(--fg-dim);
 }
+.egg-main p, .egg-main li { color: var(--fg); }
 .egg-main p { margin: 0 0 12px; max-width: 68ch; }
-
-.egg-eyebrow {
-  font-family: var(--mono); font-size:10.5px; letter-spacing:.18em;
+.egg-eyebrow { font-family: var(--mono); font-size:10.5px; letter-spacing:.18em;
   text-transform:uppercase; color: var(--fg-dim);
   display:flex; align-items:center; gap:10px; margin-bottom:18px;
 }
-.egg-eyebrow::before, .egg-eyebrow::after {
-  content:''; flex:0 0 24px; height:1px; background: var(--rule-strong);
-}
+.egg-eyebrow::before, .egg-eyebrow::after { content:''; flex:0 0 24px; height:1px; background: var(--rule-strong); }
 .egg-eyebrow::after { flex:1; }
 
-/* ─── code, autodoc ─── */
+/* ─── code & autodoc ─── */
 .egg-main pre, .egg-main code, .egg-main tt { font-family: var(--mono); }
-.egg-main pre {
-  background: var(--code-bg); border:1px solid var(--code-border);
-  padding: 14px 16px; font-size: 12.5px; line-height:1.6;
-  overflow-x:auto; margin: 12px 0 18px;
+.egg-main pre { background: var(--code-bg); border:1px solid var(--code-border);
+  padding: 14px 16px; font-size: 12.5px; line-height:1.6; overflow-x:auto; margin: 12px 0 18px;
 }
-.egg-main :not(pre) > code {
-  background: var(--code-bg); border:1px solid var(--code-border);
+.egg-main :not(pre) > code { background: var(--code-bg); border:1px solid var(--code-border);
   padding: 0 5px; font-size: .92em; color: var(--accent);
 }
+[data-mode="light"] .egg-main :not(pre) > code { color: var(--accent-deep); }
 
-/* sphinx autodoc signatures */
 .egg-main dl.py.class > dt, .egg-main dl.py.function > dt,
 .egg-main dl.py.method > dt, .egg-main dl.py.attribute > dt {
   font-family: var(--mono); font-size:13px;
   background: var(--code-bg); border-left: 2px solid var(--accent);
-  padding: 12px 14px; margin: 14px 0 8px;
-  box-shadow: var(--shadow-glow);
+  padding: 12px 14px; margin: 14px 0 8px; box-shadow: var(--shadow-glow);
+  transition: box-shadow .25s, border-left-width .15s;
+}
+.egg-main dl.py.class > dt:hover, .egg-main dl.py.function > dt:hover,
+.egg-main dl.py.method > dt:hover, .egg-main dl.py.attribute > dt:hover {
+  box-shadow: 0 0 calc(48px * var(--u-glow)) color-mix(in oklch, var(--accent) 50%, transparent);
+  border-left-width: 4px;
 }
 .egg-main dl.py em.property { color: var(--accent); text-shadow: var(--text-glow); font-style:normal; }
-.egg-main dl.py .sig-name { color: var(--fg); font-weight:600; }
+.egg-main dl.py .sig-name   { color: var(--fg); font-weight:600; }
 .egg-main dl.py .n .pre, .egg-main dl.py .n { color: var(--accent-deep); font-style:italic; }
 .egg-main dl.py .default_value { color: var(--fg-faint); }
 
-/* param tables (docutils field-list output) */
+/* tables */
 .egg-main table.docutils, .egg-main table.field-list {
   width:100%; border-collapse:collapse; font-size:12.5px; margin:10px 0 18px;
 }
 .egg-main table.docutils th, .egg-main table.docutils td,
 .egg-main table.field-list th, .egg-main table.field-list td {
-  text-align:left; padding:8px 12px; border-bottom:1px solid var(--rule);
-  vertical-align:top;
+  text-align:left; padding:8px 12px; border-bottom:1px solid var(--rule); vertical-align:top;
 }
 .egg-main table.docutils thead th {
   font-family: var(--mono); font-size:9.5px; letter-spacing:.14em;
   text-transform:uppercase; color: var(--fg-faint); font-weight:500;
   border-bottom:1px solid var(--rule-strong);
 }
+.egg-main table.docutils tbody tr { transition: background .15s; }
+.egg-main table.docutils tbody tr:hover { background: color-mix(in oklch, var(--accent) 8%, transparent); }
 
 /* admonitions */
 .egg-main .admonition {
-  border-left: 2px solid var(--accent);
-  padding: 8px 14px; margin: 14px 0; font-size: 13px;
+  border-left: 2px solid var(--accent); padding: 8px 14px; margin: 14px 0; font-size: 13px;
   background: color-mix(in oklch, var(--accent) 6%, var(--bg-card));
 }
 .egg-main .admonition-title {
-  font-family: var(--mono); font-size: 9.5px;
-  letter-spacing:.18em; text-transform:uppercase;
-  color: var(--accent); margin:0 0 4px;
-  text-shadow: var(--text-glow);
+  font-family: var(--mono); font-size: 9.5px; letter-spacing:.18em; text-transform:uppercase;
+  color: var(--accent); margin:0 0 4px; text-shadow: var(--text-glow);
 }
+[data-mode="light"] .egg-main .admonition-title { color: var(--accent-deep); text-shadow:none; }
 
 /* ─── footer ─── */
 .egg-foot {
@@ -274,13 +286,26 @@ a:hover { border-bottom-style: solid; }
   color: var(--fg-faint);
 }
 
-/* CRT vignette (dark mode only) */
+/* ─── light-mode contrast guard ─── force body text dark on paper */
+[data-mode="light"] body,
+[data-mode="light"] .egg-main,
+[data-mode="light"] .egg-main p,
+[data-mode="light"] .egg-main li,
+[data-mode="light"] .egg-main td,
+[data-mode="light"] .egg-main th,
+[data-mode="light"] .egg-main h1,
+[data-mode="light"] .egg-main h2,
+[data-mode="light"] .egg-main h3,
+[data-mode="light"] .egg-main h4,
+[data-mode="light"] .egg-main pre { color: var(--fg); }
+
+/* ─── CRT vignette (dark only) ─── */
 [data-mode="dark"] body::before {
   content:''; position:fixed; inset:0; pointer-events:none; z-index:1000;
   background:
-    radial-gradient(ellipse at 50% 0%, transparent 30%, color-mix(in oklch, var(--bg-deep) 70%, black) 100%),
-    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.10) 2px 3px);
-  mix-blend-mode: multiply; opacity:.5;
+    radial-gradient(ellipse at 50% 0%, transparent 35%, color-mix(in oklch, var(--bg-deep) 65%, black) 100%),
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.08) 2px 3px);
+  mix-blend-mode: multiply; opacity:.4;
 }
 [data-mode="dark"][data-direction="spinner"] body::after {
   content:''; position:fixed; inset:0; pointer-events:none; z-index:999;
@@ -289,27 +314,15 @@ a:hover { border-bottom-style: solid; }
     radial-gradient(ellipse at 90% 10%, color-mix(in oklch, var(--accent-deep) 10%, transparent) 0%, transparent 50%);
 }
 
-
-/* ── font pairings (override per data-fonts) ───────────────────────────── */
-[data-fonts="cinzel"]    { --display:'Cinzel', serif; --body:'IBM Plex Sans', system-ui, sans-serif; --mono:'IBM Plex Mono', monospace; }
-[data-fonts="cormorant"] { --display:'Cormorant Garamond', serif; --body:'IBM Plex Sans', system-ui, sans-serif; --mono:'IBM Plex Mono', monospace; }
-[data-fonts="italiana"]  { --display:'Italiana', serif; --body:'Manrope', system-ui, sans-serif; --mono:'JetBrains Mono', monospace; }
-[data-fonts="dmserif"]   { --display:'DM Serif Display', serif; --body:'Manrope', system-ui, sans-serif; --mono:'IBM Plex Mono', monospace; }
-[data-fonts="newsreader"]{ --display:'Newsreader', serif; --body:'IBM Plex Sans', system-ui, sans-serif; --mono:'JetBrains Mono', monospace; }
-
-/* spinner direction (alias of voight-kampff tokens) */
-[data-direction="spinner"] {
-  --bg:#10091a; --bg-deep:#08040f; --bg-card:#1a1228;
-  --fg:#ecd9ee; --fg-dim:#a08abb; --fg-faint:#5a4a72;
-  --rule:#2e2342; --rule-strong:#4a3a66;
-  --accent: oklch(0.86 0.18 195);
-  --accent-deep: oklch(0.74 0.22 320);
-  --code-bg:#10091a; --code-border:#2e2342;
+/* ─── blueprint grid (light only) ─── */
+[data-mode="light"] body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:1000;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(0deg,  transparent 0 39px, color-mix(in oklch, var(--rule) 22%, transparent) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, color-mix(in oklch, var(--rule) 22%, transparent) 39px 40px);
+  opacity:.35;
 }
-[data-direction="spinner"][data-mode="light"] {
-  --bg:#e2e0db; --bg-deep:#cfccc4; --bg-card:#efede8;
-  --fg:#16121a; --fg-dim:#4a3e58; --fg-faint:#7a6e88;
-  --rule:#b6b1a8; --rule-strong:#5a4e6c;
-  --accent: oklch(0.50 0.16 200); --accent-deep: oklch(0.50 0.18 320);
-  --code-bg:#d6d2cb; --code-border:#b6b1a8;
-}
+
+/* hide regmarks if option disabled */
+.egg-shell[data-show-regmarks="false"] .egg-regmarks { display:none; }
