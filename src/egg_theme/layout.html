@@ -8,10 +8,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Italiana&family=Cinzel:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     (function () {
+      // Swap the `media` attribute on Sphinx's pygments_dark.css <link> so
+      // the dark pygments stylesheet follows the egg toggle, not just the
+      // OS-level prefers-color-scheme query.
+      function syncPygmentsDarkLink(mode) {
+        var links = document.getElementsByTagName('link');
+        for (var i = 0; i < links.length; i++) {
+          var href = links[i].getAttribute('href') || '';
+          if (href.indexOf('pygments_dark.css') !== -1) {
+            links[i].media = (mode === 'dark') ? 'all' : 'not all';
+          }
+        }
+      }
+      // Apply mode to <html>: data-mode drives egg.css; data-theme is the
+      // attribute downstream extensions (myst-nb cell backgrounds, pydata
+      // widgets) key off of, so they follow the toggle too.
+      window.__eggApplyMode = function (mode) {
+        var html = document.documentElement;
+        html.setAttribute('data-mode', mode);
+        html.setAttribute('data-theme', mode);
+        syncPygmentsDarkLink(mode);
+      };
       var saved = null;
       try { saved = localStorage.getItem('egg-mode'); } catch (e) {}
       var mode = saved || ({{ theme_default_mode | tojson }});
-      document.documentElement.setAttribute('data-mode', mode);
+      window.__eggApplyMode(mode);
       document.documentElement.setAttribute('data-direction', {{ theme_direction | tojson }});
       document.documentElement.setAttribute('data-accent', {{ theme_accent | tojson }});
       document.documentElement.setAttribute('data-density', {{ theme_density | tojson }});
