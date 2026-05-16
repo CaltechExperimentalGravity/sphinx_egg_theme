@@ -326,3 +326,71 @@ a:hover { border-bottom-style: solid; }
 
 /* hide regmarks if option disabled */
 .egg-shell[data-show-regmarks="false"] .egg-regmarks { display:none; }
+
+/* ─── code-block chrome ─── language tab cutting through the upper border */
+.egg-main div[class*="highlight-"] { position: relative; }
+.egg-main div[class*="highlight-"]::before {
+  position:absolute; top:-1px; right:14px;
+  transform: translateY(-50%);
+  padding: 0 6px; line-height: 1.6;
+  background: var(--bg);
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--fg-faint); pointer-events:none; z-index:2;
+}
+.egg-main div.highlight-python::before     { content: 'PY'; }
+.egg-main div.highlight-ipython3::before   { content: 'PY'; }
+.egg-main div.highlight-javascript::before { content: 'JS'; }
+.egg-main div.highlight-typescript::before { content: 'TS'; }
+.egg-main div.highlight-bash::before       { content: 'SH'; }
+.egg-main div.highlight-shell::before      { content: 'SH'; }
+.egg-main div.highlight-console::before    { content: '$';  }
+.egg-main div.highlight-rust::before       { content: 'RS'; }
+.egg-main div.highlight-cpp::before        { content: 'C++'; }
+.egg-main div.highlight-c::before          { content: 'C';   }
+.egg-main div.highlight-html::before       { content: 'HTML'; }
+.egg-main div.highlight-css::before        { content: 'CSS';  }
+.egg-main div.highlight-json::before       { content: 'JSON'; }
+.egg-main div.highlight-yaml::before       { content: 'YAML'; }
+.egg-main div.highlight-toml::before       { content: 'TOML'; }
+.egg-main div.highlight-default::before    { content: 'TXT';  }
+
+/* ─── headerlink ─── tame Sphinx's permanent pilcrow */
+.egg-main a.headerlink {
+  font-size: 0;            /* hide the literal ¶ glyph */
+  margin-left: 10px; border-bottom: 0;
+  opacity: 0; color: var(--fg-faint);
+  transition: opacity .15s, color .15s;
+}
+.egg-main a.headerlink::after {
+  content: '§'; font-family: var(--mono);
+  font-size: 12px; letter-spacing: .1em;
+}
+.egg-main h1:hover a.headerlink, .egg-main h2:hover a.headerlink,
+.egg-main h3:hover a.headerlink, .egg-main h4:hover a.headerlink,
+.egg-main a.headerlink:focus-visible { opacity: 1; }
+.egg-main a.headerlink:hover { color: var(--accent); }
+
+/* ─── focus ring ─── consistent accent ring across the theme */
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.egg-main a:focus-visible, .egg-sidebar a:focus-visible { outline-offset: 3px; }
+
+/* ─── reduced-motion / reduced-distraction ─── drop CRT overlay layers */
+@media (prefers-reduced-motion: reduce) {
+  [data-mode="dark"] body::before,
+  [data-mode="dark"] body::after { background: none !important; opacity: 0 !important; }
+}
+
+/* ─── myst-nb / jupyter cells ─── thin marker rail, in-mode backgrounds */
+.egg-main .cell { margin: 14px 0 18px; }
+.egg-main .cell_input, .egg-main .cell_output {
+  border-left: 2px solid var(--rule-strong);
+  padding-left: 14px; margin: 4px 0;
+}
+.egg-main .cell_output pre {
+  background: var(--bg-card); border-color: var(--rule); font-size: 12px;
+}
+
+/* ─── mode toggle ─── slow flip on hover for tactility */
+.egg-mode-toggle { transition: color .2s, border-color .2s, transform .4s ease; }
+.egg-mode-toggle:hover { transform: rotate(180deg); }

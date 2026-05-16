@@ -1,6 +1,12 @@
 {# layout.html — egg-sphinx-theme override of the basic theme. #}
 {%- extends "basic/layout.html" %}
 
+{# Suppress basic theme's relbar1/relbar2: the egg topbar + sidebar + footer
+   already carry navigation, and the default "Navigation" blocks visually
+   collide with them. #}
+{%- block relbar1 %}{%- endblock %}
+{%- block relbar2 %}{%- endblock %}
+
 {%- block extrahead %}
   {{ super() }}
   <link rel="preconnect" href="https://fonts.googleapis.com">
